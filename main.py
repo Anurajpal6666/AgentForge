@@ -3,7 +3,7 @@ import sys
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-# from functions.get_files_info import get_files_info
+from functions.get_files_info import get_files_info
 
 def main():
     if len(sys.argv)<2:
@@ -39,6 +39,6 @@ def main():
         print("Thinking token: ", response.usage_metadata.thoughts_token_count)
         info = client.models.get(model="gemini-4-hydrogen")
         print("Total token quota limit: ",info.input_token_limit, info.output_token_limit)
-    
+    print(get_files_info("calculator","pkg"))
 if __name__ == "__main__":
     main()
