@@ -1,29 +1,23 @@
 import os
 
+
 def get_files_info(working_directory, directory=None):
-    abs_working_dir=os.path.abspath(working_directory)
+    abs_working_dir = os.path.abspath(working_directory)
+    abs_directory = ""
     if directory is None:
-        directory="."
-    abs_dir=os.path.abspath(os.path.join(abs_working_dir,directory))
-    try:
-        within_working_dir=os.path.commonpath([abs_working_dir,abs_dir])
-    except ValueError:
-        within_working_dir=False
+        abs_directory = os.path.abspath(working_directory)
+    else:
+        abs_directory = os.path.abspath(os.path.join(working_directory, directory))
 
-    if not within_working_dir:
-        return f"can't list {directory} as it is outside the parmitated woring directory"
-    if not os.path.isdir(abs_dir):
-        return f"{directory} is not a directory."
-    final_response=""
+    if not abs_directory.startswith(abs_working_dir):
+        return f'Error: "{directory}" is not a directory'
 
-
-    contents=os.listdir(abs_dir)
+    final_response = ""
+    contents = os.listdir(abs_directory)
     for content in contents:
-        content_path=os.path.join(abs_dir, content)
-        is_dir=os.path.isdir(content_path)
-        size=os.path.getsize(content_path)
-        final_response+=f"{content}, file size= {size} bytes, is_dir={is_dir}\n"
-    return final_response
+        content_path = os.path.join(abs_directory, content)
+        is_dir = os.path.isdir(content_path)
+        size = os.path.getsize(content_path)
+        final_response += f"- {content}: file_size={size} bytes, is_dir={is_dir}\n"
 
-    
-        
+    return final_response
