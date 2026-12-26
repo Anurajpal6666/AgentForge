@@ -1,15 +1,6 @@
-# Python-generated files
+/.env
+/venv
+/__pycache__
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
-
-# Environment variables
-.env
-.env.*
-!.env.example
+*.py[cod]
+*$py.class

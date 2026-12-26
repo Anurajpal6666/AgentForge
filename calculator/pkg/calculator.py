@@ -1,4 +1,8 @@
+# calculator/pkg/calculator.py 
+  
 from collections.abc import Callable 
+  
+  
 class Calculator: 
     def __init__(self) -> None: 
         self.operators: dict[str, Callable[[float, float], float]] = { 
@@ -53,8 +57,8 @@ class Calculator:
   
         operator = operators.pop() 
         if len(values) < 2: 
-            raise ValueError(f"not enough operands for operator {operator}")  
+            raise ValueError(f"not enough operands for operator {operator}") 
+  
         b = values.pop() 
         a = values.pop() 
-        values.append(self.operators[operator](a, b))
-        
+        values.append(self.operators[operator](a, b)) 
